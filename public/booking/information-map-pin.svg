@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="19.9998" viewBox="0 0 24 19.9998" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lucide/map-pin" clip-path="url(#clip0_0_6)">
+<path id="Vector" d="M16 8C16 12.993 10.461 18.193 8.601 19.799C8.42772 19.9293 8.2168 19.9998 8 19.9998C7.7832 19.9998 7.57228 19.9293 7.399 19.799C5.539 18.193 0 12.993 0 8C0 5.87827 0.842855 3.84344 2.34315 2.34315C3.84344 0.842855 5.87827 0 8 0C10.1217 0 12.1566 0.842855 13.6569 2.34315C15.1571 3.84344 16 5.87827 16 8ZM11 8C11 9.65685 9.65685 11 8 11C6.34315 11 5 9.65685 5 8C5 6.34315 6.34315 5 8 5C9.65685 5 11 6.34315 11 8Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_6">
+<rect width="24" height="19.9998" fill="white"/>
+</clipPath>
+</defs>
+</svg>

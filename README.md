@@ -1,6 +1,6 @@
 # Från Figma till webb
 
-Bygg din första komponent på fotoworkshopens hemsida. Du får en fungerande sida med ett exempel att byta ut mot din egen design. Under **Admin** finns en plats för arrangörens vy.
+Startsidan innehåller en bokningsdemo för fotoworkshopen. Besökaren kan välja datum, fylla i kontaktuppgifter, granska och bekräfta bokningen. Demot använder exempeldata och lokal klientstatus; det skickar inga mejl och har ingen databas, betalning eller backend. Arrangörsvyn finns på `/admin`.
 
 ## Starta din egen kopia
 
@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Öppna länken efter **Local** i terminalen. När du ser **Fotoworkshopen**, klicka på **Om workshopen** för att fälla ut texten. Låt terminalen vara öppen. Nästa gång räcker det att öppna projektmappen och köra `npm run dev`.
+Öppna länken efter **Local** i terminalen. Klicka på **Mer information**, sedan **Boka**, och prova bokningsflödet med ett av exempeldatumen. Låt terminalen vara öppen. Nästa gång räcker det att öppna projektmappen och köra `npm run dev`.
 
 ## Koppla Copilot till Figma
 
