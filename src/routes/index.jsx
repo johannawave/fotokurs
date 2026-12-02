@@ -1,15 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { WorkshopCard } from '../components/WorkshopCard'
+import { BookingFlow } from '../components/BookingFlow'
 
 export const Route = createFileRoute('/')({
-  component: Home,
+  component: BookingHome,
+  head: () => ({ meta: [{ title: 'Boka workshop · Fotoworkshopen' }] }),
 })
 
-function Home() {
-  return (
-    <>
-      <h1>Fotoworkshopen</h1>
-      <WorkshopCard />
-    </>
-  )
+function BookingHome() {
+  return <BookingFlow />
 }
