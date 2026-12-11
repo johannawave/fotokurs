@@ -104,7 +104,7 @@ export function BookingFlow() {
               <section className="booking-course-content" aria-labelledby="course-content-title">
                 <h2 id="course-content-title">Kursens innehåll</h2>
                 <div>
-                  <h3>Bild komposition</h3>
+                  <h3>Bildkomposition</h3>
                   <p>Lär dig skapa balans och fokus i bilden</p>
                 </div>
                 <div>
@@ -112,7 +112,7 @@ export function BookingFlow() {
                   <p>Lär dig förstå och använda ljus</p>
                 </div>
                 <div>
-                  <h3>Kamera kunskap</h3>
+                  <h3>Kamerakunskap</h3>
                   <p>Lär dig bländare, slutartid och ISO</p>
                 </div>
               </section>
@@ -132,10 +132,10 @@ export function BookingFlow() {
                 <h2 id="good-to-know-title">Bra att veta</h2>
                 <p>Ta på dig kläder efter väder, eftersom en del av workshopen sker utomhus.</p>
                 <p><strong>Ingår:</strong> Handledning, övningsmaterial och fika.<br /><strong>Lunch ingår inte</strong></p>
-                <p><strong>OBS</strong> mobilkamera räcker inte. Extra objektiv och stativ behövs inte.</p>
+                <p><strong>OBS!</strong> En mobilkamera räcker inte. Extra objektiv och stativ behövs inte.</p>
               </section>
               <section className="booking-information-place" aria-labelledby="time-place-title">
-                <h2 id="time-place-title">Tid &amp; Plats</h2>
+                <h2 id="time-place-title">Tid &amp; plats</h2>
                 <p><img src="/booking/information-clock.svg" alt="" />Kl. 10–15</p>
                 <p><img src="/booking/information-map-pin.svg" alt="" />Ljusrum fotostudio, Södermalm Stockholm</p>
               </section>
