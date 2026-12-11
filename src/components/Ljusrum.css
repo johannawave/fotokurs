@@ -1,0 +1,607 @@
+@import '@fontsource-variable/inter';
+
+/* Ljusrum – arrangörsvy (/admin)
+   Brytpunkter enligt Figma "Admin data":
+   Dator  ≥ 1024px: sidomeny + tabell
+   Surfplatta 600–1023px: bottenmeny + bokningskort i två kolumner
+   Mobil  < 600px: bottenmeny + bokningskort i en kolumn */
+
+.ljusrum-page {
+  --lj-header: #8f705b;
+  --lj-sidebar: rgba(69, 37, 17, 0.59);
+  --lj-brown: #4a3027;
+  --lj-brown-muted: #6e5a50;
+  --lj-tan: #c9ae9b;
+  --lj-track: #ecdfcd;
+  --lj-content: rgba(253, 244, 236, 0.6);
+  --lj-surface: rgba(255, 255, 255, 0.9);
+  --lj-surface-soft: rgba(255, 255, 255, 0.55);
+  --lj-radius: 16px;
+  --lj-bottomnav-h: 72px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  line-height: normal;
+  color: #000;
+  background-color: #f3ddba;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.ljusrum-page p { margin: 0; }
+.ljusrum-page ul { list-style: none; margin: 0; padding: 0; }
+
+.lj-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Header */
+.ljusrum-header {
+  background: var(--lj-header);
+  height: 64px;
+  padding: 0 16px 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.ljusrum-brand {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ljusrum-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ljusrum-role {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ljusrum-logo {
+  width: 41px;
+  height: 40px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Kropp: sidomeny + innehåll */
+.ljusrum-body {
+  flex: 1;
+  display: flex;
+  width: 100%;
+}
+
+.ljusrum-sidebar {
+  background: var(--lj-sidebar);
+  width: 220px;
+  flex-shrink: 0;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lj-nav-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.lj-side-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.lj-side-item:hover { background: rgba(255, 255, 255, 0.16); }
+
+.lj-side-item.is-active {
+  background: #fff;
+  color: var(--lj-brown);
+  font-weight: 600;
+}
+
+.ljusrum-main {
+  flex: 1;
+  min-width: 0;
+  background: var(--lj-content);
+  padding: 32px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.ljusrum-main > * { width: 100%; }
+
+/* Bottenmeny (surfplatta/mobil) */
+.ljusrum-bottomnav { display: none; }
+
+/* Typografi */
+.lj-h1 { margin: 0; font-size: 30px; font-weight: 700; line-height: 1.15; }
+.lj-h2 { margin: 0; font-size: 24px; font-weight: 700; }
+.lj-h3 { margin: 0; font-size: 20px; font-weight: 600; }
+.lj-subtitle { font-size: 16px; font-weight: 500; }
+
+.lj-title-block { display: flex; flex-direction: column; gap: 8px; }
+.lj-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Tillfälleskort */
+.lj-occasions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+
+.lj-occasions > li { flex: 1 1 260px; display: flex; }
+
+.lj-occasion-card {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--lj-brown);
+  border-radius: var(--lj-radius);
+  background: var(--lj-surface-soft);
+  color: #000;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.lj-occasion-card:hover { background: rgba(255, 255, 255, 0.8); }
+.lj-occasion-card.is-selected { background: var(--lj-tan); }
+
+.lj-radio {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1.5px solid var(--lj-brown);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.lj-occasion-card.is-selected .lj-radio {
+  background: var(--lj-brown);
+}
+
+.lj-occasion-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lj-occasion-date { font-size: 20px; font-weight: 700; }
+
+.lj-occasion-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.lj-occasion-time { font-weight: 500; }
+.lj-occasion-count { font-weight: 600; }
+
+.lj-progress {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(74, 48, 39, 0.4);
+  background: var(--lj-track);
+  overflow: hidden;
+}
+
+.lj-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--lj-brown);
+}
+
+/* Sök */
+.lj-bookings-section { display: flex; flex-direction: column; gap: 16px; }
+
+.lj-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 360px);
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--lj-brown);
+  border-radius: 22px;
+  background: var(--lj-surface);
+}
+
+.lj-search-box:focus-within { outline: 3px solid var(--lj-brown); outline-offset: 2px; }
+
+.lj-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: #000;
+  outline: none;
+}
+
+.lj-search-box input::placeholder { color: var(--lj-brown-muted); }
+
+.lj-empty-state {
+  padding: 20px 24px;
+  border: 1px solid var(--lj-brown);
+  border-radius: var(--lj-radius);
+  background: var(--lj-surface);
+  font-size: 15px;
+}
+
+/* Knapp */
+.lj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lj-brown);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 150ms ease;
+}
+
+.lj-btn:hover { filter: brightness(1.2); }
+.lj-btn.is-block { width: 100%; }
+
+.lj-btn.is-secondary {
+  background: #fff;
+  color: var(--lj-brown);
+  border: 1px solid var(--lj-brown);
+}
+
+/* Tabell (dator) */
+.lj-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--lj-brown);
+  border-radius: var(--lj-radius);
+  overflow: hidden;
+  font-size: 15px;
+  table-layout: fixed;
+}
+
+.lj-table th,
+.lj-table td {
+  padding: 0 6px;
+  height: 48px;
+  text-align: left;
+  border-bottom: 1px solid var(--lj-brown);
+}
+
+.lj-table th:first-child,
+.lj-table td:first-child { padding-left: 24px; width: 114px; }
+.lj-table th:nth-child(2) { width: 132px; }
+.lj-table th:nth-child(3) { width: 152px; }
+.lj-table th:nth-child(5) { width: 132px; }
+.lj-table th:last-child,
+.lj-table td:last-child { padding-right: 24px; width: 164px; }
+
+.lj-table tr:last-child td { border-bottom: 0; }
+
+.lj-table th {
+  background: var(--lj-tan);
+  font-weight: 700;
+}
+
+.lj-table td {
+  background: var(--lj-surface);
+  font-weight: 500;
+}
+
+.lj-cell-name,
+.lj-cell-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lj-cell-email a,
+.lj-booking-card-email {
+  color: var(--lj-brown);
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lj-cell-action .lj-btn { width: 128px; padding-inline: 8px; }
+
+/* Bokningskort (surfplatta/mobil) */
+.lj-booking-cards { display: none; }
+
+.lj-booking-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--lj-brown);
+  border-radius: var(--lj-radius);
+  background: var(--lj-surface);
+}
+
+.lj-booking-card-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--lj-brown-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.lj-booking-card-id { font-weight: 600; }
+.lj-booking-card-name { font-size: 17px; font-weight: 600; }
+.lj-booking-card-email { font-size: 14px; overflow-wrap: anywhere; }
+.lj-booking-card-phone { font-size: 14px; margin-bottom: 6px !important; }
+
+/* Brödsmulor */
+.lj-breadcrumb-block { display: flex; flex-direction: column; gap: 8px; }
+.lj-breadcrumb-trail { font-size: 15px; font-weight: 600; }
+
+.lj-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 14px;
+  color: #000;
+  text-decoration: none;
+}
+
+.lj-back-link:hover { text-decoration: underline; }
+
+/* Detaljvy */
+.lj-detail-header { display: flex; flex-direction: column; gap: 12px; }
+
+.lj-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 32px;
+}
+
+.lj-detail-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lj-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+
+.lj-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 260px;
+  padding: 24px;
+  border: 1px solid var(--lj-brown);
+  border-radius: var(--lj-radius);
+  background: var(--lj-tan);
+}
+
+.lj-stat-text { display: flex; flex-direction: column; gap: 2px; }
+.lj-stat-value { font-size: 30px; font-weight: 700; }
+.lj-stat-label { font-size: 15px; font-weight: 500; }
+
+/* Deltagarvy */
+.lj-info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 900px;
+}
+
+.lj-info-card {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--lj-brown);
+  border-radius: var(--lj-radius);
+  background: var(--lj-surface-soft);
+}
+
+.lj-info-card-title { margin: 0; font-size: 22px; font-weight: 700; }
+
+.lj-info-list { display: flex; flex-direction: column; gap: 14px; }
+
+.lj-info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.lj-info-icon {
+  width: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.lj-info-icon img { width: 18px; height: auto; display: block; }
+
+.lj-actions {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 900px;
+}
+
+.lj-edit-form { display: flex; flex-direction: column; gap: 12px; }
+
+.lj-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lj-brown);
+}
+
+.lj-edit-field input {
+  padding: 10px 12px;
+  border: 1px solid var(--lj-brown);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  color: #000;
+}
+
+.lj-edit-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+.ljusrum-page :focus-visible { outline: 3px solid var(--lj-brown); outline-offset: 2px; }
+
+/* Surfplatta och mobil */
+@media (max-width: 1023px) {
+  .ljusrum-sidebar { display: none; }
+
+  .ljusrum-main {
+    padding: 24px 24px calc(var(--lj-bottomnav-h) + 32px);
+    gap: 24px;
+  }
+
+  .ljusrum-bottomnav {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    height: var(--lj-bottomnav-h);
+    padding: 8px 8px 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--lj-header);
+  }
+
+  .lj-bottom-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .lj-bottom-item.is-active {
+    background: #fff;
+    color: var(--lj-brown);
+    font-weight: 600;
+  }
+
+  .lj-occasions > li { flex-basis: 180px; }
+  .lj-occasion-card { padding: 16px; gap: 10px; }
+  .lj-occasion-meta { flex-direction: column; gap: 2px; }
+
+  .lj-table { display: none; }
+
+  .lj-booking-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .lj-search-box { width: min(100%, 320px); }
+}
+
+@media (max-width: 599px) {
+  .ljusrum-main { padding: 20px 16px calc(var(--lj-bottomnav-h) + 24px); gap: 20px; }
+
+  .lj-h1 { font-size: 26px; }
+  .lj-subtitle { font-size: 14px; }
+
+  .lj-occasions { flex-direction: column; gap: 12px; }
+  .lj-occasions > li { flex-basis: auto; }
+  .lj-occasion-card { padding: 16px; }
+  .lj-occasion-meta { flex-direction: row; }
+
+  .lj-search-box { width: 100%; }
+  .lj-booking-cards { grid-template-columns: 1fr; }
+
+  .lj-detail-meta { flex-direction: column; align-items: flex-start; }
+
+  .lj-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .lj-stat-card {
+    width: auto;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+
+  .lj-stat-text { align-items: center; }
+
+  .lj-info-card { flex-basis: 100%; padding: 20px; }
+  .lj-actions { justify-content: stretch; }
+  .lj-actions .lj-btn { width: 100%; }
+}
