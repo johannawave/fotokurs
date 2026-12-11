@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { BookingsTable } from '../../components/BookingsTable'
 import { useLjusrum } from '../../context/LjusrumContext'
 import { WORKSHOP_TITLE } from '../../data/ljusrumData'
@@ -13,6 +13,11 @@ function AdminOverview() {
   const { occasions, bookings, selectedOccasionId, setSelectedOccasionId } =
     useLjusrum()
   const [searchQuery, setSearchQuery] = useState('')
+
+  // Listan under korten visar bara deltagarna för det valda tillfället.
+  const selectedBookings = bookings.filter(
+    (b) => b.occasionId === selectedOccasionId,
+  )
 
   return (
     <>
@@ -41,12 +46,14 @@ function AdminOverview() {
 
             return (
               <li key={occasion.id}>
-                <Link
-                  to="/admin/tillfalle/$tillfalleId"
-                  params={{ tillfalleId: occasion.id }}
-                  onClick={() => setSelectedOccasionId(occasion.id)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedOccasionId(occasion.id)
+                    setSearchQuery('')
+                  }}
                   className={`lj-occasion-card${isSelected ? ' is-selected' : ''}`}
-                  aria-current={isSelected ? 'true' : undefined}
+                  aria-pressed={isSelected}
                 >
                   <span className="lj-radio" aria-hidden="true" />
                   <span className="lj-occasion-info">
@@ -64,7 +71,7 @@ function AdminOverview() {
                       />
                     </span>
                   </span>
-                </Link>
+                </button>
               </li>
             )
           })}
@@ -72,7 +79,7 @@ function AdminOverview() {
       </section>
 
       <BookingsTable
-        bookings={bookings}
+        bookings={selectedBookings}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
       />

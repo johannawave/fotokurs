@@ -174,11 +174,14 @@
   border-radius: var(--lj-radius);
   background: var(--lj-surface-soft);
   color: #000;
+  font: inherit;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 150ms ease;
 }
 
-.lj-occasion-card:hover { background: rgba(255, 255, 255, 0.8); }
+.lj-occasion-card:not(.is-selected):hover { background: rgba(255, 255, 255, 0.8); }
 .lj-occasion-card.is-selected { background: var(--lj-tan); }
 
 .lj-radio {
