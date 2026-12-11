@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import './BookingFlow.css'
+import { WORKSHOP_CAPACITY, WORKSHOP_DATES } from '../data/workshopDates'
+import { bookedCount } from '../data/ljusrumData'
 
-const dates = [
-  { id: '2026-12-12', label: 'Lördag 12 december 2026', shortLabel: '12 december 2026', seats: 7 },
-  { id: '2027-01-16', label: 'Lördag 16 januari 2027', shortLabel: '16 januari 2027', seats: 9 },
-  { id: '2027-01-23', label: 'Lördag 23 januari 2027', shortLabel: '23 januari 2027', seats: 8 },
-]
+// Datumen kommer från samma källa som arrangörsvyn (/admin).
+const dates = WORKSHOP_DATES.map((d) => ({
+  id: d.id,
+  label: `${d.weekday} ${d.day} ${d.year}`,
+  shortLabel: `${d.day} ${d.year}`,
+  seats: WORKSHOP_CAPACITY - bookedCount(d.id),
+}))
 
 const initialDetails = { firstName: '', lastName: '', email: '', phone: '' }
 

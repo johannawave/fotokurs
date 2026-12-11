@@ -1,87 +1,46 @@
+import {
+  WORKSHOP_CAPACITY,
+  WORKSHOP_DATES,
+  WORKSHOP_TIME,
+  WORKSHOP_TIME_DOT,
+} from './workshopDates'
+
 export const WORKSHOP_TITLE = 'Ta kontroll över din kamera'
 export const WORKSHOP_LOCATION = 'Ljusrum fotostudio, Stockholm'
 export const WORKSHOP_PRICE = '1 200 kr'
 
-export const INITIAL_OCCASIONS = [
-  {
-    id: '14-november',
-    date: '14 november',
-    dateTitleCase: '14 November',
-    time: '10:00 - 15:00',
-    timeDot: '10.00 - 15.00',
-    capacity: 10,
-  },
-  {
-    id: '21-november',
-    date: '21 november',
-    dateTitleCase: '21 November',
-    time: '10:00 - 15:00',
-    timeDot: '10.00 - 15.00',
-    capacity: 10,
-  },
-  {
-    id: '28-november',
-    date: '28 november',
-    dateTitleCase: '28 November',
-    time: '10:00 - 15:00',
-    timeDot: '10.00 - 15.00',
-    capacity: 10,
-  },
-]
+export const INITIAL_OCCASIONS = WORKSHOP_DATES.map((d) => ({
+  id: d.id,
+  date: d.day,
+  time: WORKSHOP_TIME,
+  timeDot: WORKSHOP_TIME_DOT,
+  capacity: WORKSHOP_CAPACITY,
+}))
+
+const [first, second, third] = INITIAL_OCCASIONS
+
+function booking(id, occasion, name, email) {
+  return {
+    id,
+    occasionId: occasion.id,
+    date: occasion.date,
+    name,
+    email,
+    phone: '070 xxx xx xx',
+    price: WORKSHOP_PRICE,
+  }
+}
 
 export const INITIAL_BOOKINGS = [
-  {
-    id: 'L101',
-    occasionId: '14-november',
-    date: '14 november',
-    name: 'Alma Lind',
-    email: 'Alma.lind@exempel.com',
-    phone: '070 xxx xx xx',
-    price: WORKSHOP_PRICE,
-  },
-  {
-    id: 'L102',
-    occasionId: '14-november',
-    date: '14 november',
-    name: 'Sam Ek',
-    email: 'Sam.ek@exempel.com',
-    phone: '070 xxx xx xx',
-    price: WORKSHOP_PRICE,
-  },
-  {
-    id: 'L103',
-    occasionId: '14-november',
-    date: '14 november',
-    name: 'Robin Berg',
-    email: 'Robin.berg@exempel.com',
-    phone: '070 xxx xx xx',
-    price: WORKSHOP_PRICE,
-  },
-  {
-    id: 'L104',
-    occasionId: '21-november',
-    date: '21 november',
-    name: 'Kim Dahl',
-    email: 'Kim.dahl@exempel.com',
-    phone: '070 xxx xx xx',
-    price: WORKSHOP_PRICE,
-  },
-  {
-    id: 'L105',
-    occasionId: '28-november',
-    date: '28 november',
-    name: 'Alex Holm',
-    email: 'Alex.holm@exempel.com',
-    phone: '070 xxx xx xx',
-    price: WORKSHOP_PRICE,
-  },
-  {
-    id: 'L106',
-    occasionId: '28-november',
-    date: '28 november',
-    name: 'Noor Lund',
-    email: 'Noor.lund@exempel.com',
-    phone: '070 xxx xx xx',
-    price: WORKSHOP_PRICE,
-  },
+  booking('L101', first, 'Alma Lind', 'Alma.lind@exempel.com'),
+  booking('L102', first, 'Sam Ek', 'Sam.ek@exempel.com'),
+  booking('L103', first, 'Robin Berg', 'Robin.berg@exempel.com'),
+  booking('L104', second, 'Kim Dahl', 'Kim.dahl@exempel.com'),
+  booking('L105', third, 'Alex Holm', 'Alex.holm@exempel.com'),
+  booking('L106', third, 'Noor Lund', 'Noor.lund@exempel.com'),
 ]
+
+// Antal bokade per tillfälle i exempeldatan (används av bokningssidan).
+export function bookedCount(occasionId) {
+  return INITIAL_BOOKINGS.filter((b) => b.occasionId === occasionId).length
+}
