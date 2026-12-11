@@ -497,7 +497,8 @@
   color: var(--lj-brown);
 }
 
-.lj-edit-field input {
+.lj-edit-field input,
+.lj-edit-field select {
   padding: 10px 12px;
   border: 1px solid var(--lj-brown);
   border-radius: 10px;

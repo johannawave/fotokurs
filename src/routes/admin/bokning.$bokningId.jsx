@@ -55,24 +55,26 @@ function BookingDetail({ booking }) {
   const occasion =
     occasions.find((o) => o.id === booking.occasionId) ?? occasions[0]
 
+  // Bara bokningsuppgifterna går att redigera: vilket tillfälle
+  // (datum och tid) bokningen gäller och priset.
   const [isEditing, setIsEditing] = useState(false)
-  const [nameDraft, setNameDraft] = useState(booking.name)
-  const [emailDraft, setEmailDraft] = useState(booking.email)
-  const [phoneDraft, setPhoneDraft] = useState(booking.phone)
+  const [occasionDraft, setOccasionDraft] = useState(booking.occasionId)
+  const [priceDraft, setPriceDraft] = useState(booking.price)
 
   function handleStartEdit() {
-    setNameDraft(booking.name)
-    setEmailDraft(booking.email)
-    setPhoneDraft(booking.phone)
+    setOccasionDraft(booking.occasionId)
+    setPriceDraft(booking.price)
     setIsEditing(true)
   }
 
   function handleSave(event) {
     event.preventDefault()
+    const nextOccasion =
+      occasions.find((o) => o.id === occasionDraft) ?? occasion
     updateBooking(booking.id, {
-      name: nameDraft.trim() || booking.name,
-      email: emailDraft.trim() || booking.email,
-      phone: phoneDraft.trim() || booking.phone,
+      occasionId: nextOccasion.id,
+      date: nextOccasion.date,
+      price: priceDraft.trim() || booking.price,
     })
     setIsEditing(false)
   }
@@ -100,39 +102,49 @@ function BookingDetail({ booking }) {
           <h2 id="deltagare-h" className="lj-info-card-title">
             Deltagaruppgifter
           </h2>
+          <ul className="lj-info-list">
+            <InfoRow icon={iconUserCard}>{booking.name}</InfoRow>
+            <InfoRow icon={iconMailCard}>{booking.email}</InfoRow>
+            <InfoRow icon={iconPhoneCard}>{booking.phone}</InfoRow>
+          </ul>
+        </section>
+
+        <section className="lj-info-card" aria-labelledby="bokning-h">
+          <h2 id="bokning-h" className="lj-info-card-title">
+            Bokningsuppgifter
+          </h2>
 
           {isEditing ? (
             <form className="lj-edit-form" onSubmit={handleSave}>
               <label className="lj-edit-field">
-                <span>Namn</span>
+                <span>Tillfälle</span>
+                <select
+                  value={occasionDraft}
+                  onChange={(e) => setOccasionDraft(e.target.value)}
+                >
+                  {occasions.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.date}, {o.time}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="lj-edit-field">
+                <span>Pris</span>
                 <input
                   type="text"
-                  value={nameDraft}
-                  onChange={(e) => setNameDraft(e.target.value)}
+                  value={priceDraft}
+                  onChange={(e) => setPriceDraft(e.target.value)}
                   autoComplete="off"
                   required
                 />
               </label>
-              <label className="lj-edit-field">
-                <span>E-post</span>
-                <input
-                  type="email"
-                  value={emailDraft}
-                  onChange={(e) => setEmailDraft(e.target.value)}
-                  autoComplete="off"
-                  required
-                />
-              </label>
-              <label className="lj-edit-field">
-                <span>Telefon</span>
-                <input
-                  type="tel"
-                  value={phoneDraft}
-                  onChange={(e) => setPhoneDraft(e.target.value)}
-                  autoComplete="off"
-                  required
-                />
-              </label>
+              <ul className="lj-info-list">
+                <InfoRow icon={iconBookCard}>{WORKSHOP_TITLE}</InfoRow>
+                <InfoRow icon={iconTicketCard}>
+                  Bokningsnummer: {booking.id}
+                </InfoRow>
+              </ul>
               <div className="lj-edit-actions">
                 <button type="submit" className="lj-btn">
                   Spara
@@ -148,24 +160,15 @@ function BookingDetail({ booking }) {
             </form>
           ) : (
             <ul className="lj-info-list">
-              <InfoRow icon={iconUserCard}>{booking.name}</InfoRow>
-              <InfoRow icon={iconMailCard}>{booking.email}</InfoRow>
-              <InfoRow icon={iconPhoneCard}>{booking.phone}</InfoRow>
+              <InfoRow icon={iconCalendarCard}>{occasion.date}</InfoRow>
+              <InfoRow icon={iconClockCard}>{occasion.time}</InfoRow>
+              <InfoRow icon={iconBookCard}>{WORKSHOP_TITLE}</InfoRow>
+              <InfoRow icon={iconTicketCard}>
+                Bokningsnummer: {booking.id}
+              </InfoRow>
+              <InfoRow icon={iconMoneyCard}>Pris: {booking.price}</InfoRow>
             </ul>
           )}
-        </section>
-
-        <section className="lj-info-card" aria-labelledby="bokning-h">
-          <h2 id="bokning-h" className="lj-info-card-title">
-            Bokningsuppgifter
-          </h2>
-          <ul className="lj-info-list">
-            <InfoRow icon={iconCalendarCard}>{occasion.date}</InfoRow>
-            <InfoRow icon={iconClockCard}>{occasion.time}</InfoRow>
-            <InfoRow icon={iconBookCard}>{WORKSHOP_TITLE}</InfoRow>
-            <InfoRow icon={iconTicketCard}>Bokningsnummer: {booking.id}</InfoRow>
-            <InfoRow icon={iconMoneyCard}>Pris: {booking.price}</InfoRow>
-          </ul>
         </section>
       </div>
 
