@@ -103,17 +103,19 @@ export function BookingFlow() {
               </header>
               <section className="booking-course-content" aria-labelledby="course-content-title">
                 <h2 id="course-content-title">Kursens innehåll</h2>
-                <div>
-                  <h3>Bildkomposition</h3>
-                  <p>Lär dig skapa balans och fokus i bilden</p>
-                </div>
-                <div>
-                  <h3>Ljus</h3>
-                  <p>Lär dig förstå och använda ljus</p>
-                </div>
-                <div>
-                  <h3>Kamerakunskap</h3>
-                  <p>Lär dig bländare, slutartid och ISO</p>
+                <div className="booking-course-items">
+                  <div>
+                    <h3>Bildkomposition</h3>
+                    <p>Lär dig skapa balans och fokus i bilden</p>
+                  </div>
+                  <div>
+                    <h3>Ljus</h3>
+                    <p>Lär dig förstå och använda ljus</p>
+                  </div>
+                  <div>
+                    <h3>Kamerakunskap</h3>
+                    <p>Lär dig bländare, slutartid och ISO</p>
+                  </div>
                 </div>
               </section>
             </div>

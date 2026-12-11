@@ -288,6 +288,21 @@
   gap: 0.75rem;
 }
 
+.booking-course-items {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.booking-course-items > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid rgb(161 130 106 / 90%);
+  border-radius: 0.75rem;
+  background: rgb(43 29 20 / 45%);
+}
+
 .booking-course-content h2,
 .booking-good-to-know h2,
 .booking-information-place h2 {
@@ -352,10 +367,6 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 1.25rem 1.5rem;
-}
-
-.booking-information-place {
-  align-self: start;
 }
 
 .booking-information-place p {
@@ -660,7 +671,27 @@
     padding: 1.5rem 2rem 4rem;
   }
 
-  .booking-information-intro-course,
+  .booking-information-content {
+    gap: 2rem;
+  }
+
+  .booking-information-intro {
+    text-align: center;
+  }
+
+  .booking-information-intro h1 {
+    font-size: 2rem;
+  }
+
+  .booking-information-intro-course {
+    gap: 2rem;
+  }
+
+  .booking-course-items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
   .booking-information-practical {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.5rem 2rem;
