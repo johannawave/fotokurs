@@ -25,9 +25,8 @@ function NavItems({ itemClass }) {
   const { bookings, selectedOccasionId } = useLjusrum()
 
   const isOverview = pathname === '/admin' || pathname === '/admin/'
-  const isBookings =
-    pathname.startsWith('/admin/tillfalle') ||
-    pathname.startsWith('/admin/bokning')
+  const isBookings = pathname.startsWith('/admin/tillfalle')
+  const isParticipants = pathname.startsWith('/admin/bokning')
 
   const firstParticipant =
     bookings.find((b) => b.occasionId === selectedOccasionId) ?? bookings[0]
@@ -60,7 +59,8 @@ function NavItems({ itemClass }) {
       <Link
         to="/admin/bokning/$bokningId"
         params={{ bokningId: firstParticipant.id }}
-        className={cls(false)}
+        className={cls(isParticipants)}
+        aria-current={isParticipants ? 'page' : undefined}
       >
         <NavIcon src={iconUsersNav} />
         <span>Deltagare</span>
