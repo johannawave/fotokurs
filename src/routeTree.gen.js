@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminBokningBokningIdRouteImport } from './routes/admin/bokning.$bokningId'
+import { Route as AdminTillfalleTillfalleIdRouteImport } from './routes/admin/tillfalle.$tillfalleId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,9 +25,33 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 })
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+})
+const AdminBokningBokningIdRoute = AdminBokningBokningIdRouteImport.update({
+  id: '/bokning/$bokningId',
+  path: '/bokning/$bokningId',
+  getParentRoute: () => AdminRoute,
+})
+const AdminTillfalleTillfalleIdRoute =
+  AdminTillfalleTillfalleIdRouteImport.update({
+    id: '/tillfalle/$tillfalleId',
+    path: '/tillfalle/$tillfalleId',
+    getParentRoute: () => AdminRoute,
+  })
+
+const AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+  AdminBokningBokningIdRoute: AdminBokningBokningIdRoute,
+  AdminTillfalleTillfalleIdRoute: AdminTillfalleTillfalleIdRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
 }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)

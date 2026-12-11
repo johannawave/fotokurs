@@ -1,15 +1,18 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
+import { LjusrumProvider } from '../context/LjusrumContext'
+import { LjusrumShell } from '../components/LjusrumShell'
 
 export const Route = createFileRoute('/admin')({
-  component: Admin,
-  head: () => ({ meta: [{ title: 'Admin · Fotoworkshopen' }] }),
+  component: AdminLayout,
+  head: () => ({ meta: [{ title: 'Ljusrum · Arrangör' }] }),
 })
 
-function Admin() {
+function AdminLayout() {
   return (
-    <>
-      <h1>Kurstillfällen</h1>
-      <p>Här bygger du arrangörens vy för tillfällen och bokningar.</p>
-    </>
+    <LjusrumProvider>
+      <LjusrumShell>
+        <Outlet />
+      </LjusrumShell>
+    </LjusrumProvider>
   )
 }

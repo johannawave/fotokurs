@@ -1,20 +1,26 @@
 import { createRootRoute, HeadContent, Link, Outlet } from '@tanstack/react-router'
 
 export const Route = createRootRoute({
-  component: Layout,
+  component: RootLayout,
   head: () => ({ meta: [{ title: 'Fotoworkshopen' }] }),
-  notFoundComponent: () => <h1>Sidan finns inte</h1>,
-})
-
-function Layout() {
-  return (
+  notFoundComponent: () => (
     <div className="site">
-      <HeadContent />
       <nav aria-label="Huvudmeny">
         <Link to="/" activeOptions={{ exact: true }}>Hem</Link>
         <Link to="/admin">Admin</Link>
       </nav>
-      <main><Outlet /></main>
+      <main>
+        <h1>Sidan finns inte</h1>
+      </main>
     </div>
+  ),
+})
+
+function RootLayout() {
+  return (
+    <>
+      <HeadContent />
+      <Outlet />
+    </>
   )
 }

@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="21" height="20" viewBox="0 0 21 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lucide/clock" clip-path="url(#clip0_0_12)">
+<path id="Vector" d="M10.5 5V10L14 11.6667M19.25 10C19.25 14.6024 15.3325 18.3333 10.5 18.3333C5.66751 18.3333 1.75 14.6024 1.75 10C1.75 5.39763 5.66751 1.66667 10.5 1.66667C15.3325 1.66667 19.25 5.39763 19.25 10Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"/>
+</g>
+<defs>
+<clipPath id="clip0_0_12">
+<rect width="21" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
